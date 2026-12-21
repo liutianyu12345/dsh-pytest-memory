@@ -13,7 +13,7 @@
   "engines": { "node": ">=22.13.0" },
   "files": [
     "index.js", "client.js", "cli.js", "lib/*.js", "lib/*.py", "cordis.patch.yml", "icon.svg",
-    "locale/*.json", "README.md", "demo/run.js", "demo/lab/README.md",
+    "locale/*.json", "README.md", "docs/usage.md", "demo/run.js", "demo/lab/README.md",
     "demo/lab/scores.py", "demo/lab/check_scores.py", "demo/quality.js", "demo/acceptance/*.py",
     "demo/acceptance/pyfail.accept.json", "test/*.js", "integration/*.js"
   ],
