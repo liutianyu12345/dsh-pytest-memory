@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "回归簿 · pytest 跨会话记忆",
+    "description": "跨会话召回失败用例，按改动选测、定位漏测分支并验证测试有效性。输入 /pyfail panel 查看面板。"
+  }
+}

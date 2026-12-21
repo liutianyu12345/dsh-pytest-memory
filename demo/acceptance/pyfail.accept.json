@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "负数归零，0 到 100 原样保留，超过 100 拒绝录入",
+      "tests": ["test_scores.py::test_invalid"],
+      "cases": [
+        { "name": "负分归零", "call": "scores:normalize_score", "args": [-731], "equals": 0 },
+        { "name": "保留 100 分", "call": "scores:normalize_score", "args": [100], "equals": 100 },
+        { "name": "拒绝 101 分", "call": "scores:normalize_score", "args": [101], "raises": "ValueError" }
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "批量录入后，按修正后的分数统计人数和平均分",
+      "flows": [
+        {
+          "name": "导入原始分数并汇总",
+          "steps": [
+            { "call": "scores:prepare", "args": [[-5, 60, 90]], "save": "batch" },
+            { "call": "scores:summarize", "args": [{"$ref": "batch.scores"}], "equals": {"count": 3, "mean": 50.0} }
+          ]
+        }
+      ]
+    }
+  ],
+  "performance": [
+    { "name": "单次录入", "call": "scores:normalize_score", "args": [90], "equals": 90, "maxMs": 10 }
+  ]
+}

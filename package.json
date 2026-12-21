@@ -1,0 +1,38 @@
+{
+  "name": "dsh-pytest-memory",
+  "version": "0.3.0",
+  "description": "回归簿 · 跨会话 pytest 回归记忆、需求核验和 Python 项目交付验收",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "engines": { "node": ">=22.13.0" },
+  "files": [
+    "index.js", "client.js", "cli.js", "lib/*.js", "lib/*.py", "cordis.patch.yml", "icon.svg",
+    "locale/*.json", "README.md", "demo/run.js", "demo/lab/README.md",
+    "demo/lab/scores.py", "demo/lab/check_scores.py", "demo/quality.js", "demo/acceptance/*.py",
+    "demo/acceptance/pyfail.accept.json", "test/*.js", "integration/*.js"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-chat"] }
+  },
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.js",
+    "demo": "node --no-warnings demo/run.js",
+    "demo:quality": "node --no-warnings demo/quality.js",
+    "test:harness": "node --no-warnings --test integration/harness.test.js"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-commands": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-skill": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-tool-registry-native": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2"
+  }
+}

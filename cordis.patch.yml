@@ -1,0 +1,3 @@
+- insert:
+    - id: pytest-memory
+      name: dsh-pytest-memory

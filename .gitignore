@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+.pytest_cache/
+__pycache__/
+*.sqlite*
+.venv/
+.demo/
+dist/
+pyfail-report-*.html

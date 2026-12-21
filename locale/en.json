@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pytest Memory",
+    "description": "Select affected pytest tests and track failures across sessions. Use /pyfail panel for coverage, diagnosis and mutation results."
+  }
+}
